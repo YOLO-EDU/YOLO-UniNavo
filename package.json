@@ -13,7 +13,7 @@
     "validate": "node --experimental-strip-types scripts/validate.ts",
     "check:links": "node scripts/check-links.mjs",
     "format": "prettier --write src scripts tests research/*.json",
-    "build:pages": "tsc --noEmit && vite build --base=/YOLO-UniNavo/"
+    "build:pages": "tsc --noEmit && node scripts/build-pages.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^9.35.0",
