@@ -1,0 +1,39 @@
+body:has(.public-planner) { background: #f7f8f5 !important; }
+.public-planner .workspace > main { width: 100%; max-width: 1560px; box-sizing: border-box; padding-inline: clamp(20px, 3.7vw, 74px); }
+.public-planner .sidebar, .public-planner .topbar { background: #fff !important; border-color: #d9e1dc !important; backdrop-filter: none; box-shadow: none; border-radius: 0; }
+.public-planner .sidebar nav a[aria-current] { background: #e7efea !important; box-shadow: none; }
+@media(min-width:761px){
+  .public-planner .sidebar { inset: 0 auto 0 0 !important; width: 190px !important; }
+  .public-planner .workspace { margin-left: 190px !important; padding-top: 0; }
+  .public-planner .topbar { margin: 0; padding-inline: clamp(20px, 3.7vw, 74px) !important; }
+}
+.admissions-overview { color: #173c38; word-break: keep-all; overflow-wrap: anywhere; padding-block: clamp(12px, 2vw, 36px); }
+.ov-lead { display: grid; grid-template-columns: 1.55fr 1fr; gap: clamp(28px, 5vw, 100px); align-items: center; }
+.ov-intro .ov-label { color: #387163; font-size: .8rem; font-weight: 750; letter-spacing: .13em; margin: 0 0 18px; }
+.ov-intro h1 { max-width: 17ch; color: #133d37; font: 500 clamp(2.6rem, 4.4vw, 5.6rem)/1.06 Georgia, serif; letter-spacing: -.045em; margin: 0; }
+.admissions-overview:lang(ko) h1 { font-family: inherit; font-weight: 730; line-height: 1.17; }
+.ov-intro > p:not(.ov-label) { max-width: 60ch; color: #445854; font-size: clamp(1rem, 1.05vw, 1.2rem); line-height: 1.75; margin: 22px 0; }
+.ov-action { display: inline-flex; padding: 10px 17px; text-decoration: none; background: #184c42; color: white; border-radius: 4px; font-weight: 650; }
+.ov-action:hover { background: #123a33; color: white; }
+.ov-routes { padding: clamp(22px, 2.4vw, 42px); background: #183e39; color: white; border-top: 4px solid #9ebd95; }
+main .ov-routes h2 { margin: 0; font-size: 1.35rem; color: white; }
+.ov-routes dl { margin: 14px 0 0; }
+.ov-routes dl div { border-top: 1px solid #53716b; padding: 10px 0; }
+.ov-routes dl div:last-child { padding-bottom: 0; }
+.ov-routes dt { color: #c4d9cc; font-size: .82rem; }
+.ov-routes dd { margin: 3px 0 0; line-height: 1.4; font-weight: 650; }
+.ov-section { margin-top: clamp(30px, 3.4vw, 58px); padding-top: 20px; border-top: 2px solid #345b50; }
+main .ov-section h2 { margin: 0; font-size: clamp(1.35rem, 1.7vw, 2rem); color: #193f37; }
+.ov-columns, .ov-stages { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: clamp(18px, 2vw, 38px); margin: 20px 0 0; padding: 0; }
+.ov-columns > section + section, .ov-stages li + li { border-left: 1px solid #cbd7cf; padding-left: clamp(18px, 2vw, 38px); }
+.ov-columns h3 { font-size: 1.12rem; color: #21463d; margin: 0; }
+.ov-columns p, .ov-stages p { margin: 8px 0 0; color: #475a53; line-height: 1.65; }
+.ov-stages { list-style: none; }
+.ov-section-head { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: baseline; }
+.ov-section-head a, .ov-source a { color: #235d4e; font-weight: 650; }
+.ov-source { margin: 26px 0 0; color: #56685f; font-size: .9rem; }
+@media(max-width:1000px){ .ov-lead { grid-template-columns: 1.25fr 1fr; gap: 24px; } }
+@media(max-width:760px){
+  .ov-lead, .ov-columns, .ov-stages { grid-template-columns: 1fr; }
+  .ov-columns > section + section, .ov-stages li + li { border-left: 0; border-top: 1px solid #d5dfd8; padding: 14px 0 0; }
+}
