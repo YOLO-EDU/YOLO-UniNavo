@@ -66,12 +66,6 @@
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
-#ca-school-dialog {
-  width: min(42rem, 94vw);
-}
-#ca-school-dialog form {
-  float: right;
-}
 @media (max-width: 600px) {
   .topbar:has(.country-switch) {
     flex-wrap: wrap;

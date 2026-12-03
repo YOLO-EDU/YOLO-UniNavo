@@ -1,0 +1,121 @@
+{
+  "mcgill": {
+    "file": "Arts Building, McGill University, Aug 31 2022.jpg",
+    "author": "D. Benjamin Miller",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Arts_Building,_McGill_University,_Aug_31_2022.jpg"
+  },
+  "alberta": {
+    "file": "Exterior-Arts Building University of Alberta.jpg",
+    "author": "Viola-Ness",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Exterior-Arts_Building_University_of_Alberta.jpg"
+  },
+  "mcmaster": {
+    "file": "Hamilton Hall at McMaster University.jpg",
+    "author": "User:Saforrest",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hamilton_Hall_at_McMaster_University.jpg"
+  },
+  "ubc": {
+    "file": "Irving K. Barber Library.jpg",
+    "author": "CjayD",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Irving_K._Barber_Library.jpg"
+  },
+  "toronto": {
+    "file": "Sir Daniel Wilson Quadrangle - St. George Campus, Toronto, Canada.jpg",
+    "author": "Victoria Heath vheath",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Sir_Daniel_Wilson_Quadrangle_-_St._George_Campus,_Toronto,_Canada.jpg"
+  },
+  "udem": {
+    "file": "Université de Montréal vue de la Ville Mont-Royal.jpg",
+    "author": "Stanisom",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Universit%C3%A9_de_Montr%C3%A9al_vue_de_la_Ville_Mont-Royal.jpg"
+  },
+  "waterloo": {
+    "file": "Dana Porter Library 2.jpg",
+    "author": "Tleydxdy",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dana_Porter_Library_2.jpg"
+  },
+  "queens": {
+    "file": "Douglas Library at Dusk, Queen's University, Kingston, Canada.jpg",
+    "author": "everettjsj2",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Douglas_Library_at_Dusk,_Queen%27s_University,_Kingston,_Canada.jpg"
+  },
+  "guelph": {
+    "file": "Johnston-Clock-Tower.jpg",
+    "author": "Richard Bain",
+    "license": "Copyrighted free use",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Johnston-Clock-Tower.jpg"
+  },
+  "calgary": {
+    "file": "Science Theatres of the University of Calgary.jpg",
+    "author": "Jgcab",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Science_Theatres_of_the_University_of_Calgary.jpg"
+  },
+  "ottawa": {
+    "file": "UOttawa-Tabaret Hall-2008-05-05.jpg",
+    "author": "RobCA",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:UOttawa-Tabaret_Hall-2008-05-05.jpg"
+  },
+  "western": {
+    "file": "University College, Western University.jpg",
+    "author": "R.schneider101",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:University_College,_Western_University.jpg"
+  },
+  "laurier": {
+    "file": "LaurierU.jpg",
+    "author": "No machine-readable author provided. Radagast assumed (based on copyright claims).",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:LaurierU.jpg"
+  },
+  "carleton": {
+    "file": "Nicol Building, Carleton University.jpg",
+    "author": "Groundhog007",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Nicol_Building,_Carleton_University.jpg"
+  },
+  "uq": {
+    "file": "Pavillon Judith-Jasmin UQAM 11.JPG",
+    "author": "Jeangagnon",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pavillon_Judith-Jasmin_UQAM_11.JPG"
+  },
+  "tmu": {
+    "file": "TMU Student Learning Centre 2025.jpg",
+    "author": "Aknell4",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:TMU_Student_Learning_Centre_2025.jpg"
+  },
+  "york": {
+    "file": "Vari Hall.jpg",
+    "author": "Andrei Sedoff",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Vari_Hall.jpg"
+  }
+}

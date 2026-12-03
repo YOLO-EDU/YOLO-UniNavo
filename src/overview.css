@@ -37,3 +37,37 @@ main .ov-section h2 { margin: 0; font-size: clamp(1.35rem, 1.7vw, 2rem); color: 
   .ov-lead, .ov-columns, .ov-stages { grid-template-columns: 1fr; }
   .ov-columns > section + section, .ov-stages li + li { border-left: 0; border-top: 1px solid #d5dfd8; padding: 14px 0 0; }
 }
+
+.public-planner .browse-card { position: relative; }
+.public-planner .browse-card:focus-within { outline: 3px solid #2a6a5d; outline-offset: 2px; }
+.public-planner .browse-name::after { content: ""; position: absolute; inset: 0; z-index: 2; cursor: pointer; }
+.public-planner .browse-card:hover { border-color: #7a9d91; }
+.public-planner .browse-card .photo-save { display: none; }
+.public-planner .ca-school-grid { grid-template-columns: repeat(auto-fill,minmax(min(100%,260px),1fr)); gap: 18px; }
+.public-planner dialog.drawer {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  box-sizing: border-box;
+  width: min(1050px, 94vw);
+  height: min(900px, 90dvh);
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  overflow: hidden;
+  background: #fff !important;
+  box-shadow: 0 24px 90px #102a3140;
+}
+.public-planner dialog.drawer .drawer-hero { flex: 0 0 auto; height: clamp(145px, 27dvh, 270px); min-height: 0; overflow: hidden; }
+.public-planner .drawer-title h2 { color: #fff; }
+.public-planner .drawer-body { min-height: 0; overscroll-behavior: contain; }
+.public-planner .ca-detail { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.ca-detail section { border-top: 1px solid #cfdad4; padding-top: 12px; }
+.ca-detail h3, .ca-detail p { margin: 0 0 8px; }
+.ca-references { grid-column: 1 / -1; overflow-wrap: anywhere; }
+@media(max-width:600px){
+  .public-planner dialog.drawer { width: 96vw; height: 94dvh; }
+  .public-planner .ca-detail { grid-template-columns: 1fr; }
+  .public-planner dialog.drawer .drawer-tabs { flex-wrap: nowrap; overflow-x: auto; flex-shrink: 0; }
+  .public-planner dialog.drawer .drawer-tabs button { white-space: nowrap; }
+}

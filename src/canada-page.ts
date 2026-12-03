@@ -1,3 +1,4 @@
+import photoCredits from "./data/canada-photos.json";
 import {
   canadianSchools,
   canadianTasks,
@@ -132,13 +133,28 @@ function stats() {
 function schoolSources(school: CanadianSchool) {
   return `${link(school.sources[0], w("Official admission information", "공식 입학 안내"))} · ${link(school.sources[1], w("Program or application reference", "전공·지원 참고 자료"))}`;
 }
+function campusPhoto(school: CanadianSchool, lazy = false) {
+  return `<img src="${import.meta.env.BASE_URL}canada-campus/${school.id}.jpg" alt="" ${lazy ? 'loading="lazy"' : ""} decoding="async">`;
+}
+
 function schoolCard(school: CanadianSchool) {
-  return `<article class="panel ca-school">
-    <div class="small muted">${school.city} · ${school.province} · ${t(routes[school.intake])}</div>
-    <h2>${school.name}</h2><p>${t(school.focus)}</p>
-    <div class="ca-actions"><button class="button" type="button" data-ca-school="${school.id}">${w("Admission details", "입학 요건 보기")}</button>
-    <button class="button" type="button" data-ca-save="${school.id}" aria-pressed="${saved.has(school.id)}">${saved.has(school.id) ? w("Saved", "저장됨") : w("Save", "저장")}</button></div>
-  </article>`;
+  return `<article class="browse-card"><div class="browse-photo">${campusPhoto(school, true)}</div>
+    <div class="browse-body"><div><button class="link-button browse-name" type="button" data-ca-school="${school.id}" aria-haspopup="dialog">${school.name}</button>
+    <span class="small muted">${school.city} · ${school.province}</span></div><span class="small">${t(school.focus)}</span></div></article>`;
+}
+
+function schoolDialog(school: CanadianSchool) {
+  const photo = photoCredits[school.id as keyof typeof photoCredits];
+  const isSaved = saved.has(school.id);
+  return `<dialog id="ca-school-dialog" class="drawer" aria-labelledby="ca-school-title">
+    <div class="drawer-hero">${campusPhoto(school)}<button type="button" class="close-dialog" aria-label="${w("Close", "닫기")}" autofocus>×</button>
+    <div class="drawer-title"><span>${school.city} · ${school.province}</span><h2 id="ca-school-title">${school.name}</h2></div></div>
+    <div class="drawer-actions"><button type="button" class="button" data-ca-save="${school.id}" aria-pressed="${isSaved}">${isSaved ? w("✓ Saved", "✓ 저장됨") : w("+ Save to compare", "+ 저장·비교에 추가")}</button></div>
+    <div class="dialog-body drawer-body ca-detail"><section><h3>${w("Areas of study", "대표 전공")}</h3><p>${t(school.focus)}</p></section>
+    <section><h3>${w("How to apply", "지원 경로")}</h3><p>${t(routes[school.intake])}</p></section>
+    <section><h3>${w("Ontario admission", "온타리오 고교 지원 요건")}</h3><p>${t(school.admission)}</p></section>
+    <section><h3>${w("Program example", "전공별 준비 예시")}</h3><p>${t(school.example)}</p></section>
+    <div class="ca-references"><p>${schoolSources(school)}</p><small>${school.id === "uq" ? "UQAM · " : ""}${w("Photo", "사진")} · ${link(photo.source, photo.file)} · ${esc(photo.author)} · ${photo.licenseUrl ? link(photo.licenseUrl, photo.license) : esc(photo.license)}</small></div></div></dialog>`;
 }
 
 function browse() {
@@ -169,15 +185,7 @@ function browse() {
         ${["ON", "QC", "BC", "AB"].map((p) => `<option value="${p}" ${province === p ? "selected" : ""}>${p}</option>`).join("")}</select></label>
       <span role="status">${matched.length} ${w("results", "곳")}</span></div>
     <div class="ca-school-grid">${matched.map(schoolCard).join("") || w("No universities match.", "조건에 맞는 대학이 없어요.")}</div>`) +
-    (school
-      ? `<dialog id="ca-school-dialog" aria-labelledby="ca-school-title"><article class="panel ca-school">
-      <form method="dialog"><button class="button" aria-label="${w("Close", "닫기")}">×</button></form>
-      <p class="eyebrow">${school.city} · ${school.province}</p><h2 id="ca-school-title">${school.name}</h2>
-      <p><strong>${t(school.focus)}</strong></p><h3>${w("Ontario admission", "온타리오 고교 지원 요건")}</h3>
-      <p>${t(school.admission)}</p><h3>${w("Program example", "전공별 준비 예시")}</h3><p>${t(school.example)}</p>
-      <p><strong>${w("Apply through", "지원 경로")}</strong> · ${t(routes[school.intake])}</p><p>${schoolSources(school)}</p>
-    </article></dialog>`
-      : "")
+    (school ? schoolDialog(school) : "")
   );
 }
 
@@ -322,8 +330,18 @@ export function bindCanada(
   if (!content) return;
   const dialog = content.querySelector<HTMLDialogElement>("#ca-school-dialog");
   dialog?.addEventListener("close", () => {
+    if (!dialog.isConnected) return;
+    const previous = schoolId;
     schoolId = "";
-    if (dialog.isConnected) render();
+    render();
+    (root.querySelector<HTMLButtonElement>(`[data-ca-school="${previous}"]`) ??
+      root.querySelector<HTMLButtonElement>(`[data-ca-browse="${browseMode}"]`))?.focus({ preventScroll: true });
+  });
+  dialog?.querySelector(".close-dialog")?.addEventListener("click", () => dialog.close());
+  dialog?.addEventListener("click", (event) => {
+    if (event.target !== dialog) return;
+    const { left, right, top, bottom } = dialog.getBoundingClientRect();
+    if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) dialog.close();
   });
   dialog?.showModal();
   content.addEventListener("click", (event) => {
@@ -338,6 +356,9 @@ export function bindCanada(
     else if (caSave) {
       if (!saved.delete(caSave)) saved.add(caSave);
       persist("ca-saved", [...saved]);
+      render();
+      root.querySelector<HTMLButtonElement>("[data-ca-save]")?.focus({ preventScroll: true });
+      return;
     } else if (caRemoveMark) {
       marks.delete(caRemoveMark);
       persist(
