@@ -101,7 +101,7 @@ export const canadianSchools: readonly CanadianSchool[] = [
     ],
     sources: [
       "https://future.mcmaster.ca/apply/requirements/",
-      "https://bhsc.mcmaster.ca/future-students/admissions/",
+      "https://hhsp.healthsci.mcmaster.ca/",
     ],
   },
   {
@@ -186,7 +186,7 @@ export const canadianSchools: readonly CanadianSchool[] = [
       "운동학에는 BA와 BSc 과정이 있습니다. 공학도 고려한다면 슐릭 공학의 과학·수학 필수 과목과 비교하세요.",
     ],
     sources: [
-      "https://www.ucalgary.ca/future-students/undergraduate/requirements",
+      "https://www.ucalgary.ca/future-students/undergraduate/admissions/requirements",
       "https://kinesiology.ucalgary.ca/future-students/undergraduates",
     ],
   },
@@ -210,7 +210,7 @@ export const canadianSchools: readonly CanadianSchool[] = [
     ],
     sources: [
       "https://www.uottawa.ca/study/undergraduate-studies/application-deadlines",
-      "https://www.uottawa.ca/study/undergraduate-studies/french-immersion",
+      "https://www.uottawa.ca/study/immersion/french/become-french-immersion-student",
     ],
   },
   {
