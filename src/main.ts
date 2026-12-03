@@ -1,6 +1,8 @@
 import "./style.css";
 import "./glass.css";
 import "./system.css";
+import "./canada.css";
+import { bindCanada, renderCanada } from "./canada-page.ts";
 import { getLanguage, setLanguage, translate, localize } from "./i18n.ts";
 import { universities, sources, sourceMap, planning } from "./data/index.ts";
 import { evidenceMap } from "./data/evidence.ts";
@@ -52,6 +54,8 @@ import {
 } from "./storage.ts";
 
 const app = document.querySelector<HTMLDivElement>("#app")!;
+const hasCountrySwitcher = import.meta.env.BASE_URL.endsWith("/planner/") || import.meta.env.DEV;
+let canada = hasCountrySwitcher && readLocal("country") === "ca";
 const profile = loadProfile();
 const checked = loadChecked(),
   saved = loadSaved();
@@ -337,10 +341,19 @@ function render(restoreFocus = false) {
       else openedDetails.delete(d.dataset.disclosure!);
     });
   const r = route();
-  app.innerHTML = `<aside class="sidebar"><a class="brand" href="#home" aria-label="UniNavo home"><span class="brand-symbol">u<span>↗</span></span><span>UniNavo<span class="brand-sub">YOUR NEXT CHAPTER</span></span></a><nav aria-label="Main navigation">${nav.map((n) => `<a href="#${n.id}" ${navFor(r) === n.id ? 'aria-current="page"' : ""}><span aria-hidden="true">${n.icon}</span>${n.label}${n.id === "home" ? "<i></i>" : ""}</a>`).join("")}</nav><a class="education-brand" href="https://yoloedu.ca/" target="_blank" rel="noopener noreferrer" aria-label="YOLO Education" data-original-language><img src="${import.meta.env.BASE_URL}branding/yolo-education.png" width="483" height="194" alt="YOLO Education"></a></aside><div class="workspace"><header class="topbar"><div class="personal-heading"><strong data-original-language lang="ko">태율이의 미국 대학교 입시</strong><span>Grade 11 → Fall 2028</span></div><div class="top-actions"><span id="sync-status" class="sync-status" data-state="${syncStatus()}" role="status" data-original-language lang="ko">${syncLabel()}</span><button id="language-toggle" class="language-toggle" lang="${getLanguage() === "en" ? "ko" : "en"}" aria-label="${getLanguage() === "en" ? "한국어로 보기" : "Switch to English"}"><span aria-hidden="true">◎</span> ${getLanguage() === "en" ? "한국어" : "English"}</button></div></header><main id="main" tabindex="-1">${r === "home" ? renderHomePage({ today, months: personalTimeline(timeline, planner), checked, journal, grades }) : r === "timeline" ? timelinePage() : r === "grades" ? renderGradesPage(grades, gradesUi) : r === "universities" ? universitiesPage() : examTabs.includes(r) ? renderTestPrep(r as PrepTab, prepUi, grades, today, { planFact, refs, link }) : r === "report" ? renderReportPage({ ui: reportUi, today, months: personalTimeline(timeline, planner), checked, journal, grades }) : sourcesPage()}</main><footer><p>Planning guidance, not an admission guarantee.</p><details class="footer-notes"><summary>Sources & important notes</summary><p>Research reviewed: October 21–22, 2026. Admission policies and deadlines can change. Always confirm final requirements on the university’s official admissions website before applying.</p><p>${persistenceAvailable ? "Your checklist and profile stay in this browser." : "Browser storage is unavailable. Changes are kept for this session only."}</p></details><a href="#sources">View sources ↗</a><p class="footer-copyright" data-original-language lang="en">© 2026 YOLO Education. All rights reserved. · Created by Ivy, Leo</p></footer></div><dialog id="task-dialog" aria-labelledby="task-dialog-title"></dialog><dialog id="university-dialog" aria-labelledby="dialog-title"></dialog><div id="live-status" class="sr-only" role="status" aria-live="polite"></div>`;
+  const activeNav = canada ? nav.map((item) => item.id === "sat"
+    ? { ...item, id: "resources", label: words("Application guide", "지원 가이드") }
+    : item) : nav;
+  const activeNavId = canada && examTabs.includes(r) ? "resources" : navFor(r);
+  const countryTitle = words("Canadian university admissions", "캐나다 대학교 입시");
+  const countrySwitch = hasCountrySwitcher ? `<div class="country-switch" role="group" aria-label="${words("Admissions country", "입시 국가")}" data-original-language>
+    <button id="country-us" type="button" data-country="us" aria-pressed="${!canada}">${words("U.S.", "미국")}</button>
+    <button id="country-ca" type="button" data-country="ca" aria-pressed="${canada}">${words("Canada", "캐나다")}</button>
+  </div>` : "";
+  app.innerHTML = `<aside class="sidebar"><a class="brand" href="#home" aria-label="UniNavo home"><span class="brand-symbol">u<span>↗</span></span><span>UniNavo<span class="brand-sub">YOUR NEXT CHAPTER</span></span></a><nav aria-label="Main navigation">${activeNav.map((n) => `<a href="#${n.id}" ${activeNavId === n.id ? 'aria-current="page"' : ""}><span aria-hidden="true">${n.icon}</span>${n.label}${n.id === "home" ? "<i></i>" : ""}</a>`).join("")}</nav><a class="education-brand" href="https://yoloedu.ca/" target="_blank" rel="noopener noreferrer" aria-label="YOLO Education" data-original-language><img src="${import.meta.env.BASE_URL}branding/yolo-education.png" width="483" height="194" alt="YOLO Education"></a></aside><div class="workspace"><header class="topbar"><div class="personal-heading"><strong data-original-language lang="${canada ? getLanguage() : "ko"}">${canada ? countryTitle : "태율이의 미국 대학교 입시"}</strong><span>${canada ? words("Ontario high school", "온타리오 고교") : "Grade 11 → Fall 2028"}</span></div><div class="top-actions">${countrySwitch}<span id="sync-status" class="sync-status" data-state="${syncStatus()}" role="status" data-original-language lang="ko">${syncLabel()}</span><button id="language-toggle" class="language-toggle" lang="${getLanguage() === "en" ? "ko" : "en"}" aria-label="${getLanguage() === "en" ? "한국어로 보기" : "Switch to English"}"><span aria-hidden="true">◎</span> ${getLanguage() === "en" ? "한국어" : "English"}</button></div></header><main id="main" tabindex="-1">${canada ? renderCanada(r) : r === "home" ? renderHomePage({ today, months: personalTimeline(timeline, planner), checked, journal, grades }) : r === "timeline" ? timelinePage() : r === "grades" ? renderGradesPage(grades, gradesUi) : r === "universities" ? universitiesPage() : examTabs.includes(r) ? renderTestPrep(r as PrepTab, prepUi, grades, today, { planFact, refs, link }) : r === "report" ? renderReportPage({ ui: reportUi, today, months: personalTimeline(timeline, planner), checked, journal, grades }) : sourcesPage()}</main><footer><p>Planning guidance, not an admission guarantee.</p><details class="footer-notes"><summary>Sources & important notes</summary><p>${canada ? words("Canadian sources reviewed in December 2026. Check the official requirements for your entry year.", "캐나다 공식 출처는 2026년 12월에 확인했습니다. 입학 연도에 맞춰 공식 요건을 다시 확인하세요.") : "Research reviewed: October 21–22, 2026. Admission policies and deadlines can change. Always confirm final requirements on the university’s official admissions website before applying."}</p><p>${persistenceAvailable ? "Your checklist and profile stay in this browser." : "Browser storage is unavailable. Changes are kept for this session only."}</p></details><a href="#sources">View sources ↗</a><p class="footer-copyright" data-original-language lang="en">© 2026 YOLO Education. All rights reserved. · Created by Ivy, Leo</p></footer></div><dialog id="task-dialog" aria-labelledby="task-dialog-title"></dialog><dialog id="university-dialog" aria-labelledby="dialog-title"></dialog><div id="live-status" class="sr-only" role="status" aria-live="polite"></div>`;
   document.documentElement.lang = getLanguage();
   document.title =
-    getLanguage() === "ko"
+    canada ? `${countryTitle} | UniNavo` : getLanguage() === "ko"
       ? "태율이의 미국 대학교 입시 | UniNavo"
       : "태율이의 미국 대학교 입시 | UniNavo";
   const skip = document.querySelector(".skip");
@@ -351,13 +364,34 @@ function render(restoreFocus = false) {
     .forEach((d) => {
       d.open = openedDetails.has(d.dataset.disclosure!);
     });
-  bind();
+  bindSharedControls();
+  if (canada) bindCanada(app, render);
+  else bind();
   if (focusId) {
     const node = document.getElementById(focusId) as HTMLInputElement | null;
     node?.focus({ preventScroll: true });
     if (selection !== null && node?.type === "search")
       node.setSelectionRange(selection, selection);
   }
+}
+function bindSharedControls() {
+  document.getElementById("language-toggle")?.addEventListener("click", () => {
+    persistenceAvailable =
+      setLanguage(getLanguage() === "en" ? "ko" : "en") && persistenceAvailable;
+    render(true);
+  });
+  app.querySelectorAll<HTMLButtonElement>("[data-country]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const next = button.dataset.country === "ca";
+      if (next === canada) return;
+      canada = next;
+      persistenceAvailable = writeLocal("country", next ? "ca" : "us") && persistenceAvailable;
+      if (examTabs.includes(route())) {
+        history.replaceState(null, "", next ? "#resources" : "#sat");
+      }
+      render(true);
+    });
+  });
 }
 function bind() {
   document
@@ -538,11 +572,6 @@ function bind() {
           ?.scrollIntoView({ behavior: "smooth", block: "start" });
       }),
     );
-  document.getElementById("language-toggle")?.addEventListener("click", () => {
-    persistenceAvailable =
-      setLanguage(getLanguage() === "en" ? "ko" : "en") && persistenceAvailable;
-    render(true);
-  });
   document
     .querySelectorAll<HTMLButtonElement>("[data-detail]")
     .forEach((b) =>
